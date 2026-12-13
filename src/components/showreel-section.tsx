@@ -12,8 +12,7 @@ export function ShowreelSection() {
     <section id="showreel" className="sec reel" data-tl="showreel" data-tl-label="00 SHOWREEL" data-tl-sec={showreel.seconds}>
       <div className="wrap">
         <Reveal className="sec-head">
-          <Line className="sec-no mono">00</Line>
-          <h2 className="sec-title"><Line d={60}>Showreel 2026</Line></h2>
+          <h2 className="sec-title"><Line>Showreel 2026</Line></h2>
         </Reveal>
       </div>
       <div className="reel-stage" ref={grow}>

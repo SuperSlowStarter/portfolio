@@ -37,10 +37,12 @@ export function WorkRow({ work, flip }: { work: Work; flip: boolean }) {
     >
       <WorkMedia youtube={work.youtube} loop={work.loop} poster={work.poster} title={work.title} />
       <div className="wrow-txt">
-        <div className="wrow-no mono"><Line>{work.no}</Line><Line d={40}><span className="dim">/ {work.kind}</span></Line></div>
+        {/* 제목 위 작은 라벨 없음: 번호는 제목과 같은 크기의 첫 줄, 종류는 제목 아래 읽히는 크기로 */}
         <h3 className="wrow-title">
+          <Line className="wrow-num" aria-hidden>{work.no}</Line>
           <Line d={80}><Link href={href}>{work.title}</Link></Line>
         </h3>
+        <p className="wrow-kind rv" style={{ "--d": 160 } as CSSProperties}>{work.kind}</p>
         <Meta work={work} role={false} />
         <p className="wrow-body rv" style={{ "--d": 440 } as CSSProperties}>{work.text[0]}</p>
         <div className="wrow-cta rv" style={{ "--d": 520 } as CSSProperties}>

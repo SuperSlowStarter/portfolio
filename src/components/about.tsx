@@ -29,7 +29,6 @@ export function About() {
       <div className="wrap">
         <Reveal className="ab-grid" threshold={0.08}>
           <div className="ab-me">
-            <Line className="sec-no mono">ABOUT</Line>
             <div className="ab-id">
               <div className="ab-photo rv-media">
                 <Image src={P.photo.src} width={P.photo.w} height={P.photo.h} alt={`${P.name_ko} 사진`} sizes="132px" />

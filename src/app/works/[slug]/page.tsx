@@ -46,8 +46,8 @@ export default async function WorkPage({ params }: PageProps<"/works/[slug]">) {
           <Line d={60}><span className="dim">{String(index + 1).padStart(2, "0")} / {String(works.length).padStart(2, "0")}</span></Line>
         </Reveal>
         <Reveal as="header" className="wd-head" threshold={0}>
-          <Line className="wd-kind mono" d={80}>{w.no} — {w.kind}</Line>
-          <h1 className="wd-title"><Line d={140}>{w.title}</Line></h1>
+          <h1 className="wd-title"><Line d={80}>{w.title}</Line></h1>
+          <Line className="wd-kind" d={180}>{w.kind}</Line>
         </Reveal>
       </div>
 
