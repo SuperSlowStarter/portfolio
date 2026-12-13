@@ -26,7 +26,8 @@ export function ShowreelSection() {
             caption={
               <>
                 <span>SHOWREEL 2026</span>
-                <span>Future Is Now — FLYIN · {showreel.length}</span>
+                <span>Future Is Now — FLYIN</span>
+                <span>{showreel.length}</span>
               </>
             }
           />

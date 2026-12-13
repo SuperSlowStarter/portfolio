@@ -36,7 +36,7 @@ export function About() {
               </div>
               <div>
                 <h2 className="ab-name"><Line d={80}>{P.name_ko}</Line></h2>
-                <p className="ab-en mono rv" style={{ "--d": 140 } as CSSProperties}>{P.name_en} · Motion Graphics Designer</p>
+                <p className="ab-en mono rv" style={{ "--d": 140 } as CSSProperties}>{P.name_en}, Motion Graphics Designer</p>
               </div>
             </div>
             <p className="ab-lead rv" style={{ "--d": 200 } as CSSProperties}>{P.intro[0]}</p>
@@ -48,14 +48,14 @@ export function About() {
             </p>
           </div>
           <div className="ab-col">
-            <List title="EDUCATION · 학력" d={100} rows={P.education.map((e) => ({ date: e.date, main: e.text }))} />
-            <List title="EXPERIENCE · 경력" d={200} rows={P.experience.map((e) => ({ date: e.date, main: e.title, sub: e.desc }))} />
+            <List title="EDUCATION 학력" d={100} rows={P.education.map((e) => ({ date: e.date, main: e.text }))} />
+            <List title="EXPERIENCE 경력" d={200} rows={P.experience.map((e) => ({ date: e.date, main: e.title, sub: e.desc }))} />
           </div>
           <div className="ab-col">
-            <List title="AWARDS · 수상·전시" d={150} rows={P.award.map((e) => ({ date: e.date, main: e.text }))} />
-            <List title="CERTIFICATE · 자격·어학" d={260} rows={P.cert.map((e) => ({ date: e.date, main: e.text }))} />
+            <List title="AWARDS 수상/전시" d={150} rows={P.award.map((e) => ({ date: e.date, main: e.text }))} />
+            <List title="CERTIFICATE 자격/어학" d={260} rows={P.cert.map((e) => ({ date: e.date, main: e.text }))} />
             <List
-              title="TOOLS · 툴"
+              title="TOOLS 툴"
               d={320}
               rows={[
                 { date: "Main", main: P.tools_main },

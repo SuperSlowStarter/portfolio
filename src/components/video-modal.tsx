@@ -3,11 +3,64 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { PlayIcon } from "@/components/icons";
 
-/** YouTube 일부공개 영상 임베드 주소. youtube-nocookie + referrer 정책(없으면 오류 153) */
+/** YouTube 일부공개 영상 임베드 주소. youtube-nocookie + referrer 정책(없으면 오류 153). enablejsapi는 시작 볼륨 지정용 */
 export function ytSrc(id: string) {
-  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1`;
 }
 export const YT_ALLOW = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+
+/** 재생이 시작될 때의 볼륨(0–100). 이후 조절은 플레이어에서 사용자가 한다 */
+export const START_VOLUME = 30;
+/**
+ * 시작 화질 1080p: YouTube 임베드는 화질 지정 요청(vq, setPlaybackQuality)을 무시하고 플레이어 크기만 본다(실측).
+ * 그래서 iframe을 1920×1080으로 그리고 화면 폭에 맞춰 축소한다. 조작 버튼도 같이 작아지므로
+ * 틀 폭이 HD_MIN_WIDTH 이상일 때만 쓴다(모바일·좁은 창은 YouTube 자동 화질 그대로).
+ */
+const HD_W = 1920, HD_H = 1080, HD_MIN_WIDTH = 1100;
+
+/** YouTube iframe. 플레이어가 준비되면 볼륨을 START_VOLUME으로 한 번 맞춘다 (iOS는 기기 볼륨만 따르므로 적용되지 않음) */
+export function YtFrame({ id, title }: { id: string; title: string }) {
+  const ref = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    const frame = ref.current;
+    if (!frame) return;
+    let done = false;
+    const send = (msg: object) => frame.contentWindow?.postMessage(JSON.stringify(msg), "https://www.youtube-nocookie.com");
+    // 플레이어가 응답할 때까지 "listening"을 보내 메시지 채널을 연다
+    const knock = setInterval(() => send({ event: "listening", id: 1, channel: "widget" }), 250);
+    const stop = setTimeout(() => clearInterval(knock), 15000);
+    const onMsg = (e: MessageEvent) => {
+      if (done || e.source !== frame.contentWindow || typeof e.data !== "string") return;
+      let d: { event?: string } | null = null;
+      try { d = JSON.parse(e.data); } catch { return; }
+      if (d?.event === "onReady" || d?.event === "initialDelivery" || d?.event === "infoDelivery") {
+        done = true;
+        clearInterval(knock);
+        send({ event: "command", func: "setVolume", args: [START_VOLUME] });
+      }
+    };
+    window.addEventListener("message", onMsg);
+    const box = frame.parentElement;
+    const fit = () => {
+      const w = box?.clientWidth ?? 0;
+      const hd = w >= HD_MIN_WIDTH;
+      frame.style.width = hd ? `${HD_W}px` : "";
+      frame.style.height = hd ? `${HD_H}px` : "";
+      frame.style.transformOrigin = hd ? "0 0" : "";
+      frame.style.transform = hd ? `scale(${w / HD_W})` : "";
+    };
+    fit();
+    const ro = box ? new ResizeObserver(fit) : null;
+    if (box) ro?.observe(box);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("message", onMsg);
+      clearInterval(knock);
+      clearTimeout(stop);
+    };
+  }, [id]);
+  return <iframe ref={ref} src={ytSrc(id)} title={title} allow={YT_ALLOW} referrerPolicy="strict-origin-when-cross-origin" />;
+}
 
 type Ctx = { open: (id: string, title: string) => void };
 const VideoCtx = createContext<Ctx>({ open: () => {} });
@@ -61,7 +114,7 @@ export function VideoModalProvider({ children }: { children: ReactNode }) {
               </button>
             </div>
             <div className="vmodal-frame">
-              <iframe src={ytSrc(state.id)} title={state.title} allow={YT_ALLOW} referrerPolicy="strict-origin-when-cross-origin" />
+              <YtFrame id={state.id} title={state.title} />
             </div>
           </div>
         </div>

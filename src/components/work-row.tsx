@@ -6,7 +6,7 @@ import { PlayButton } from "@/components/video-modal";
 import { ArrowIcon } from "@/components/icons";
 import type { Work } from "@/lib/data";
 
-/** 연도·길이·툴(·역할). 홈 요약에서는 역할을 뺀다 */
+/** 연도, 길이, 툴(, 역할). 홈 요약에서는 역할을 뺀다 */
 export function Meta({ work, base = 200, role = true }: { work: Work; base?: number; role?: boolean }) {
   const rows: [string, string][] = [["연도", work.year], ["길이", work.length], ["툴", work.tools]];
   if (role) rows.push(["역할", work.role]);

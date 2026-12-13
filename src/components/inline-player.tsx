@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { LoopVideo } from "@/components/loop-video";
 import { PlayIcon } from "@/components/icons";
-import { YT_ALLOW, ytSrc } from "@/components/video-modal";
+import { YtFrame } from "@/components/video-modal";
 
 /** 반복 영상 위 재생 버튼 → 누르면 그 자리에서 YouTube 재생 (쇼릴, 작품 상세 상단) */
 export function InlinePlayer({
@@ -25,7 +25,7 @@ export function InlinePlayer({
   return (
     <div className={`iplayer ${playing ? "is-playing" : ""}`}>
       {playing ? (
-        <iframe src={ytSrc(youtube)} title={title} allow={YT_ALLOW} referrerPolicy="strict-origin-when-cross-origin" />
+        <YtFrame id={youtube} title={title} />
       ) : (
         <>
           <LoopVideo src={loop} poster={poster} className="iplayer-loop" label={`${title} 미리보기`} eager={eager} />

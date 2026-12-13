@@ -40,7 +40,7 @@ export function Contact() {
         </Reveal>
       </div>
       <footer className="foot wrap mono">
-        <span>© 2026 {profile.name_ko} · {profile.name_en}</span>
+        <span>© 2026 {profile.name_ko} {profile.name_en}</span>
         <a href="#top">맨 위로 ↑</a>
       </footer>
     </section>

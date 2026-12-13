@@ -12,14 +12,14 @@ export function NextWork({ next, prev }: { next: Work; prev: Work }) {
           <LoopVideo src={next.loopSm} poster={next.poster} className="nw-v" />
         </span>
         <span className="nw-txt">
-          <span className="mono dim">NEXT · {next.no}</span>
+          <span className="mono dim">NEXT {next.no}</span>
           <span className="nw-title">{next.title}</span>
           <span className="nw-kind">{next.kind}</span>
         </span>
         <span className="nw-arrow" aria-hidden><ArrowIcon /></span>
       </Link>
       <div className="nw-row mono">
-        <Link href={`/works/${prev.slug}`}><ArrowIcon dir="left" /> PREV · {prev.no} {prev.title}</Link>
+        <Link href={`/works/${prev.slug}`}><ArrowIcon dir="left" /> PREV {prev.no} {prev.title}</Link>
         <Link href="/#work">전체 작업</Link>
       </div>
     </nav>

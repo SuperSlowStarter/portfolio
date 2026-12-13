@@ -4,7 +4,7 @@
   "name_en": "Lee Daegun",
   "email": "daeguni01@naver.com",
   "intro": [
-   "보이는 걸 움직여서, 한 번에 알아듣게.",
+   "프레임 단위의 리듬과 텐션을 설계하는 2D/3D 모션그래픽 디자이너 이대건입니다.",
    "그래픽디자인에서 출발해 모션그래픽과 3D, Unreal Engine 실시간 3D까지 다룹니다."
   ],
   "tools_main": "After Effects, Premiere Pro, Photoshop, Illustrator, Blender",
@@ -23,12 +23,12 @@
    {
     "date": "2026.05 – 재직 중",
     "title": "주안영상미디어센터 인턴",
-    "desc": "홍보영상·모션그래픽 제작, 카드뉴스·포스터, VR·스튜디오 프로그램 운영"
+    "desc": "홍보영상/모션그래픽 제작, 카드뉴스/포스터, VR/스튜디오 프로그램 운영"
    },
    {
     "date": "2025.12 – 2026.02",
     "title": "㈜블루트리엔터 인턴",
-    "desc": "홍보영상 기획·촬영·편집"
+    "desc": "홍보영상 기획/촬영/편집"
    },
    {
     "date": "2025.06 – 2025.08",
@@ -125,7 +125,7 @@
    ],
    "tech": [
     "VR Chromatic Aberrations + Deep Glow로 CRT 색수차",
-    "CC Vignette·Exposure에 wiggle로 깜박임",
+    "CC Vignette/Exposure에 wiggle로 깜박임",
     "Optics Compensation + Warp로 어안렌즈",
     "전환에 Invert 1~2프레임",
     "Duik Angela로 걷는 다리 리깅"
@@ -164,7 +164,7 @@
       "w": 960,
       "h": 519
      },
-     "caption": "말하고 싶어 · CRT"
+     "caption": "말하고 싶어 / CRT"
     },
     {
      "sketch": {
@@ -177,7 +177,7 @@
       "w": 960,
       "h": 536
      },
-     "caption": "BM · Exposure + Invert"
+     "caption": "BM / Exposure + Invert"
     },
     {
      "sketch": {
@@ -190,7 +190,7 @@
       "w": 960,
       "h": 543
      },
-     "caption": "타이틀 · Trim Path"
+     "caption": "타이틀 / Trim Path"
     },
     {
      "sketch": {
@@ -216,7 +216,7 @@
       "w": 960,
       "h": 490
      },
-     "caption": "오늘 너의 · 타이핑"
+     "caption": "오늘 너의 / 타이핑"
     },
     {
      "sketch": {
@@ -229,7 +229,7 @@
       "w": 960,
       "h": 536
      },
-     "caption": "허락해 · Blur"
+     "caption": "허락해 / Blur"
     },
     {
      "sketch": {
@@ -271,7 +271,7 @@
       "w": 355,
       "h": 197
      },
-     "caption": "말하고 싶어 · CRT"
+     "caption": "말하고 싶어 / CRT"
     },
     {
      "img": {
@@ -284,7 +284,7 @@
       "w": 354,
       "h": 197
      },
-     "caption": "BM · Exposure + Invert"
+     "caption": "BM / Exposure + Invert"
     },
     {
      "img": {
@@ -297,7 +297,7 @@
       "w": 354,
       "h": 197
      },
-     "caption": "타이틀 · Trim Path"
+     "caption": "타이틀 / Trim Path"
     },
     {
      "img": {
@@ -323,7 +323,7 @@
       "w": 354,
       "h": 197
      },
-     "caption": "오늘 너의 · 타이핑"
+     "caption": "오늘 너의 / 타이핑"
     },
     {
      "img": {
@@ -336,7 +336,7 @@
       "w": 354,
       "h": 197
      },
-     "caption": "허락해 · Blur"
+     "caption": "허락해 / Blur"
     },
     {
      "img": {
@@ -1030,7 +1030,7 @@
       "w": 1280,
       "h": 720
      },
-     "caption": "Scene 1 · 창에 빛이 든다"
+     "caption": "Scene 1 / 창에 빛이 든다"
     },
     {
      "sketch": {
@@ -1043,7 +1043,7 @@
       "w": 1280,
       "h": 720
      },
-     "caption": "Scene 4 · 문을 열고 나오는 도깨비"
+     "caption": "Scene 4 / 문을 열고 나오는 도깨비"
     },
     {
      "sketch": {
@@ -1056,7 +1056,7 @@
       "w": 1920,
       "h": 1080
      },
-     "caption": "Scene 7 · 바닷가의 두 사람"
+     "caption": "Scene 7 / 바닷가의 두 사람"
     },
     {
      "sketch": {
@@ -1069,7 +1069,7 @@
       "w": 960,
       "h": 540
      },
-     "caption": "Scene 8 · 뒤로 넘어가는 배경"
+     "caption": "Scene 8 / 뒤로 넘어가는 배경"
     },
     {
      "sketch": {
@@ -1082,7 +1082,7 @@
       "w": 960,
       "h": 540
      },
-     "caption": "Scene 9 · 저승사자의 실루엣"
+     "caption": "Scene 9 / 저승사자의 실루엣"
     },
     {
      "sketch": {
@@ -1095,7 +1095,7 @@
       "w": 1280,
       "h": 720
      },
-     "caption": "Scene 10 · 창을 지나며 바뀌는 모습"
+     "caption": "Scene 10 / 창을 지나며 바뀌는 모습"
     }
    ],
    "pairsNote": "13개 장면을 프레임 단위로 나눈 장면표를 먼저 만들고, 장면마다 빛이 들어오는 방향을 콘티로 정했습니다.",
@@ -1111,7 +1111,7 @@
       "w": 375,
       "h": 209
      },
-     "caption": "Scene 1 · 창에 빛이 든다"
+     "caption": "Scene 1 / 창에 빛이 든다"
     },
     {
      "img": {
@@ -1131,7 +1131,7 @@
       "w": 378,
       "h": 209
      },
-     "caption": "Scene 4 · 문을 열고 나오는 도깨비"
+     "caption": "Scene 4 / 문을 열고 나오는 도깨비"
     },
     {
      "img": {
@@ -1151,7 +1151,7 @@
       "w": 377,
       "h": 210
      },
-     "caption": "Scene 7 · 바닷가의 두 사람"
+     "caption": "Scene 7 / 바닷가의 두 사람"
     },
     {
      "img": {
@@ -1171,7 +1171,7 @@
       "w": 378,
       "h": 210
      },
-     "caption": "Scene 8 · 뒤로 넘어가는 배경"
+     "caption": "Scene 8 / 뒤로 넘어가는 배경"
     },
     {
      "img": {
@@ -1191,7 +1191,7 @@
       "w": 377,
       "h": 210
      },
-     "caption": "Scene 10 · 창을 지나며 바뀌는 모습"
+     "caption": "Scene 10 / 창을 지나며 바뀌는 모습"
     },
     {
      "img": {
@@ -1211,7 +1211,7 @@
       "w": 375,
       "h": 210
      },
-     "caption": "Scene 9 · 저승사자의 실루엣"
+     "caption": "Scene 9 / 저승사자의 실루엣"
     },
     {
      "img": {
@@ -1683,10 +1683,10 @@
   }
  ],
  "showreel": {
-  "youtube": "h_p1lr5Bv1g",
+  "youtube": "TMuaCSkKgxw",
   "loop": "/media/showreel.mp4",
   "poster": "/media/showreel.jpg",
-  "length": "1:00",
-  "seconds": 60
+  "length": "1:04",
+  "seconds": 64
  }
 }

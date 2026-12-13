@@ -75,16 +75,16 @@ export function Hero() {
     <section className="hero" id="top" data-tl="intro" data-tl-label="INTRO" data-tl-sec="0">
       <div className="wrap hero-in">
         <Reveal as="h1" className="hero-title" threshold={0}>
-          <Line d={120}>알아듣는 건 쉽게,</Line>
+          <Line d={120}>프레임 사이의</Line>
           <Line d={220}>
-            보이는 건 <em className="hero-em">낯설게.</em>
+            <em className="hero-em">텐션</em>을 설계하는
             <span className="hero-caret" aria-hidden />
           </Line>
         </Reveal>
 
         <Reveal className="hero-sub" threshold={0}>
           <Line d={420}>
-            <span className="hero-who">모션그래픽 디자이너 <b>{profile.name_ko}</b></span>
+            <span className="hero-who">모션그래픽 디자이너 <b>{profile.name_ko}</b>입니다</span>
           </Line>
           <Line d={500}>
             <PlayButton id={showreel.youtube} title="Showreel 2026" label="쇼릴 보기" className="btn-accent" />

@@ -81,7 +81,7 @@ export function SceneGrid({ tiles, sheets = [], title }: { tiles: Tile[]; sheets
       {cur && (
         <div className={`lb ${on ? "is-on" : ""}`} role="dialog" aria-modal="true" aria-label="크게 보기" onClick={(e) => e.target === e.currentTarget && close()}>
           <div className="lb-bar mono">
-            <span>{String(open! + 1).padStart(2, "0")} / {String(all.length).padStart(2, "0")}{cur.caption ? ` · ${cur.caption}` : ""}</span>
+            <span className="lb-meta"><span>{String(open! + 1).padStart(2, "0")} / {String(all.length).padStart(2, "0")}</span>{cur.caption && <span>{cur.caption}</span>}</span>
             <button type="button" onClick={close} autoFocus>닫기 ✕</button>
           </div>
           <figure className={`lb-fig ${cur.sheet ? "is-sheet" : ""}`} key={cur.img.src}>

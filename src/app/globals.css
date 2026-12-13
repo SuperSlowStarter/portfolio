@@ -347,6 +347,7 @@ button { font: inherit; color: inherit; }
 /* 크게 보기 */
 .lb { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 64px clamp(16px, 6vw, 96px) 40px; background: #161719f2; opacity: 0; transition: opacity 0.4s var(--ease-swoosh); }
 .lb.is-on { opacity: 1; }
+.lb-meta { display: flex; gap: 18px; }
 .lb-bar { position: absolute; left: clamp(16px, 3vw, 40px); right: clamp(16px, 3vw, 40px); top: 18px; display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink2); }
 .lb-bar button { background: none; border: 0; cursor: pointer; color: var(--ink2); font-size: 13px; }
 .lb-bar button:hover { color: var(--ink); }

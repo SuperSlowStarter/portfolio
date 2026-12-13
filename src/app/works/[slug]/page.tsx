@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/works/[slug]">): 
   const g = getWork(slug);
   if (!g) return {};
   const { work: w } = g;
-  const description = `${w.kind} · ${w.year} · ${w.tools}. ${w.text[0]}`;
+  const description = `${w.kind}, ${w.year}, ${w.tools}. ${w.text[0]}`;
   return {
     title: w.title,
     description,
