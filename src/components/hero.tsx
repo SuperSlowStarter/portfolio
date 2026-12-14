@@ -5,7 +5,7 @@ import { Line, Reveal } from "@/components/reveal";
 import { LoopVideo } from "@/components/loop-video";
 import { PlayButton } from "@/components/video-modal";
 import { easeSnap, easeSwoosh, tween, useReducedMotion } from "@/lib/motion";
-import { profile, showreel, timecode, works } from "@/lib/data";
+import { SHOWREEL_FILE, profile, timecode, works } from "@/lib/data";
 
 // 클립 폭: 길이의 제곱근 (3초짜리도 보이고 4분짜리가 화면을 다 먹지 않게). a~b = 스트립에서 차지하는 구간(0–1), s0 = 누적 시작 초
 const WTS = works.map((w) => Math.max(4, Math.sqrt(w.seconds)));
@@ -75,19 +75,19 @@ export function Hero() {
     <section className="hero" id="top" data-tl="intro" data-tl-label="INTRO" data-tl-sec="0">
       <div className="wrap hero-in">
         <Reveal as="h1" className="hero-title" threshold={0}>
-          <Line d={120}>프레임 사이의</Line>
+          <Line d={120}>예쁘게, 재밌게,</Line>
           <Line d={220}>
-            <em className="hero-em">텐션</em>을 설계하는
+            <em className="hero-em">유익하게,</em>
             <span className="hero-caret" aria-hidden />
           </Line>
         </Reveal>
 
         <Reveal className="hero-sub" threshold={0}>
           <Line d={420}>
-            <span className="hero-who">모션그래픽 디자이너 <b>{profile.name_ko}</b>입니다</span>
+            <span className="hero-who">프레임 사이의 텐션을 설계하는 <b>{profile.name_ko}</b>입니다.</span>
           </Line>
           <Line d={500}>
-            <PlayButton id={showreel.youtube} title="Showreel 2026" label="쇼릴 보기" className="btn-accent" />
+            <PlayButton id={SHOWREEL_FILE} title="Showreel 2026" label="쇼릴 보기" className="btn-accent" />
           </Line>
         </Reveal>
 

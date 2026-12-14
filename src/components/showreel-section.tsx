@@ -3,9 +3,9 @@
 import { InlinePlayer } from "@/components/inline-player";
 import { Line, Reveal } from "@/components/reveal";
 import { useScrollProgress } from "@/lib/motion";
-import { showreel } from "@/lib/data";
+import { SHOWREEL_FILE, showreel } from "@/lib/data";
 
-/** 쇼릴: 스크롤로 들어오며 86% → 100%로 커지는 16:9 화면. 재생 버튼 → 그 자리에서 YouTube 재생 */
+/** 쇼릴: 스크롤로 들어오며 86% → 100%로 커지는 16:9 화면. 재생 버튼 → 그 자리에서 사이트에 올린 1080p 파일 재생 */
 export function ShowreelSection() {
   const grow = useScrollProgress<HTMLDivElement>(1, 0.2);
   return (
@@ -18,7 +18,7 @@ export function ShowreelSection() {
       <div className="reel-stage" ref={grow}>
         <div className="reel-frame">
           <InlinePlayer
-            youtube={showreel.youtube}
+            youtube={SHOWREEL_FILE}
             loop={showreel.loop}
             poster={showreel.poster}
             title="Showreel 2026"

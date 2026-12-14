@@ -51,6 +51,8 @@ const data = raw as unknown as { profile: Profile; works: Work[]; showreel: Show
 export const profile = data.profile;
 export const works = data.works;
 export const showreel = data.showreel;
+/** 쇼릴 전체 영상: 사이트에 직접 올린 1080p 파일(약 8Mbit). YouTube 링크(showreel.youtube)는 공유용으로만 남김 */
+export const SHOWREEL_FILE = "/video/showreel-1080.mp4";
 export const TOTAL_SECONDS = showreel.seconds + works.reduce((s, w) => s + w.seconds, 0);
 
 export function getWork(slug: string) {

@@ -62,6 +62,26 @@ export function YtFrame({ id, title }: { id: string; title: string }) {
   return <iframe ref={ref} src={ytSrc(id)} title={title} allow={YT_ALLOW} referrerPolicy="strict-origin-when-cross-origin" />;
 }
 
+/**
+ * 사이트에 직접 올린 영상 파일(public/video/*) 재생. YouTube 임베드는 화질을 플레이어 크기·회선에 따라 제멋대로 고르므로
+ * 쇼릴만 파일로 틀어 1080p를 고정한다. 조작은 브라우저 기본 플레이어, 시작 볼륨은 START_VOLUME
+ */
+export function FileFrame({ src, title }: { src: string; title: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.volume = START_VOLUME / 100;
+    v.play().catch(() => {});
+  }, [src]);
+  return <video ref={ref} className="vfile" src={src} controls autoPlay playsInline preload="auto" aria-label={title} />;
+}
+
+/** id가 "/"로 시작하면 사이트에 올린 파일, 아니면 YouTube 영상 id */
+export function Player({ id, title }: { id: string; title: string }) {
+  return id.startsWith("/") ? <FileFrame src={id} title={title} /> : <YtFrame id={id} title={title} />;
+}
+
 type Ctx = { open: (id: string, title: string) => void };
 const VideoCtx = createContext<Ctx>({ open: () => {} });
 export const useVideo = () => useContext(VideoCtx);
@@ -114,7 +134,7 @@ export function VideoModalProvider({ children }: { children: ReactNode }) {
               </button>
             </div>
             <div className="vmodal-frame">
-              <YtFrame id={state.id} title={state.title} />
+              <Player id={state.id} title={state.title} />
             </div>
           </div>
         </div>

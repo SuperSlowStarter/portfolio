@@ -175,7 +175,8 @@ button { font: inherit; color: inherit; }
 
 /* ===== 그 자리 재생 플레이어 ===== */
 .iplayer { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; border-radius: inherit; }
-.iplayer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.iplayer iframe, .iplayer .vfile { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vfile { background: #000; object-fit: contain; }
 .iplayer-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .iplayer-shade { position: absolute; inset: 0; background: linear-gradient(to top, #000000a0, #00000000 38%); pointer-events: none; }
 .iplayer-cap { position: absolute; left: clamp(16px, 2.2vw, 32px); bottom: clamp(14px, 2vw, 28px); display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 13px; color: #e8e8e5; pointer-events: none; }
@@ -282,7 +283,7 @@ button { font: inherit; color: inherit; }
 .vmodal-x { background: none; border: 0; padding: 8px 0; cursor: pointer; font-size: 14px; color: var(--ink2); transition: color 0.3s var(--ease-punch); }
 .vmodal-x:hover { color: var(--ink); }
 .vmodal-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
-.vmodal-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vmodal-frame iframe, .vmodal-frame .vfile { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* ===== 작품 상세 ===== */
 .wd { padding-top: 112px; }
